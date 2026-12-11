@@ -33,13 +33,14 @@ Access to 120 unique 3D styles, from Flat 3D to Luxury Glass 3D, enabling divers
 
 ## Usage
 
-To generate icons, use the `generate_image` tool with the following considerations:
+To generate icons, use the `generate_image` tool with the following considerations. When working outside Manus, use the bundled npm CLI to build a provider-neutral prompt and pass it to the image provider available in that agent or IDE.
 
 - **Prompt:** Provide a detailed description of the desired icon, including the subject, chosen 3D style, and any specific elements. Emphasize the 3D aspect, shading, and color palette.
 - **Aspect Ratio:** Always set to `1:1` for app icons.
 - **Path:** Specify the absolute path and filename for the output PNG file (e.g., `/home/ubuntu/my_app_icon.png`).
-- **Transparent Background:** Set `transparent_background` to a hex color code (e.g., `#00FF00`) that is not present in the main subject of the icon. This color will be removed to create transparency.
+- **Transparent Background:** Request a true transparent/alpha background from the image tool. Do not use a chroma-key color unless the provider has no alpha support; chroma-key removal can create halos.
 - **References:** For consistency across multiple icons, generate a reference icon first and then use its path in the `references` parameter for subsequent icon generations.
+- **Quality check:** Confirm the output is PNG, square, RGBA, and between 100 KB and 300 KB when that target is required. The CLI can check the PNG signature and file-size range with `3d-app-icon validate <file.png>`.
 
 ### Example Prompt Structure:
 
@@ -172,6 +173,6 @@ Choose one of the following styles to incorporate into your prompt:
 119. Fruit-Inspired 3D
 120. Luxury Glass 3D
 
-## Resources
+## CLI companion
 
-This skill primarily leverages the `generate_image` tool for its core functionality. No additional scripts, references, or templates are bundled with this skill beyond the `SKILL.md` itself, as the `generate_image` tool handles the complex generation process directly.
+The repository also ships a cross-platform npm CLI. Use `npx 3d-app-icon-generator styles` to list styles, `npx 3d-app-icon-generator prompt --subject "File Manager" --style "Claymorphism"` to create a prompt, and `npx 3d-app-icon-generator install-skill ./skills/3d-app-icon-generator` to install this skill into another agent workspace. The CLI does not pretend to render images itself; it interoperates with the image-generation provider exposed by the host agent.

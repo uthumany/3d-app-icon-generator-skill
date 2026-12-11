@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "name": "Flat 3D"
+  },
+  {
+    "id": 2,
+    "name": "Isometric 3D"
+  },
+  {
+    "id": 3,
+    "name": "Perspective 3D"
+  },
+  {
+    "id": 4,
+    "name": "Realistic 3D"
+  },
+  {
+    "id": 5,
+    "name": "Semi-Realistic 3D"
+  },
+  {
+    "id": 6,
+    "name": "Photorealistic 3D"
+  },
+  {
+    "id": 7,
+    "name": "Cartoon 3D"
+  },
+  {
+    "id": 8,
+    "name": "Claymorphism"
+  },
+  {
+    "id": 9,
+    "name": "Neumorphism 3D"
+  },
+  {
+    "id": 10,
+    "name": "Glassmorphism 3D"
+  },
+  {
+    "id": 11,
+    "name": "Liquid Glass 3D"
+  },
+  {
+    "id": 12,
+    "name": "Crystal Glass 3D"
+  },
+  {
+    "id": 13,
+    "name": "Frosted Glass 3D"
+  },
+  {
+    "id": 14,
+    "name": "Glossy 3D"
+  },
+  {
+    "id": 15,
+    "name": "Matte 3D"
+  },
+  {
+    "id": 16,
+    "name": "Metallic 3D"
+  },
+  {
+    "id": 17,
+    "name": "Chrome 3D"
+  },
+  {
+    "id": 18,
+    "name": "Gold-Plated 3D"
+  },
+  {
+    "id": 19,
+    "name": "Silver-Plated 3D"
+  },
+  {
+    "id": 20,
+    "name": "Copper 3D"
+  },
+  {
+    "id": 21,
+    "name": "Platinum 3D"
+  },
+  {
+    "id": 22,
+    "name": "Titanium 3D"
+  },
+  {
+    "id": 23,
+    "name": "Aluminum 3D"
+  },
+  {
+    "id": 24,
+    "name": "Wooden 3D"
+  },
+  {
+    "id": 25,
+    "name": "Marble 3D"
+  },
+  {
+    "id": 26,
+    "name": "Stone 3D"
+  },
+  {
+    "id": 27,
+    "name": "Ceramic 3D"
+  },
+  {
+    "id": 28,
+    "name": "Porcelain 3D"
+  },
+  {
+    "id": 29,
+    "name": "Leather 3D"
+  },
+  {
+    "id": 30,
+    "name": "Fabric 3D"
+  },
+  {
+    "id": 31,
+    "name": "Felt 3D"
+  },
+  {
+    "id": 32,
+    "name": "Rubber 3D"
+  },
+  {
+    "id": 33,
+    "name": "Plastic 3D"
+  },
+  {
+    "id": 34,
+    "name": "Acrylic 3D"
+  },
+  {
+    "id": 35,
+    "name": "Resin 3D"
+  },
+  {
+    "id": 36,
+    "name": "Paper Craft 3D"
+  },
+  {
+    "id": 37,
+    "name": "Origami 3D"
+  },
+  {
+    "id": 38,
+    "name": "Low-Poly 3D"
+  },
+  {
+    "id": 39,
+    "name": "High-Poly 3D"
+  },
+  {
+    "id": 40,
+    "name": "Polygonal 3D"
+  },
+  {
+    "id": 41,
+    "name": "Voxel 3D"
+  },
+  {
+    "id": 42,
+    "name": "Pixel 3D"
+  },
+  {
+    "id": 43,
+    "name": "Cubic 3D"
+  },
+  {
+    "id": 44,
+    "name": "Blocky 3D"
+  },
+  {
+    "id": 45,
+    "name": "Geometric 3D"
+  },
+  {
+    "id": 46,
+    "name": "Minimalist 3D"
+  },
+  {
+    "id": 47,
+    "name": "Premium 3D"
+  },
+  {
+    "id": 48,
+    "name": "Luxury 3D"
+  },
+  {
+    "id": 49,
+    "name": "Elegant 3D"
+  },
+  {
+    "id": 50,
+    "name": "Modern 3D"
+  },
+  {
+    "id": 51,
+    "name": "Futuristic 3D"
+  },
+  {
+    "id": 52,
+    "name": "Cyberpunk 3D"
+  },
+  {
+    "id": 53,
+    "name": "Sci-Fi 3D"
+  },
+  {
+    "id": 54,
+    "name": "Holographic 3D"
+  },
+  {
+    "id": 55,
+    "name": "Hologram 3D"
+  },
+  {
+    "id": 56,
+    "name": "Neon Glow 3D"
+  },
+  {
+    "id": 57,
+    "name": "LED Glow 3D"
+  },
+  {
+    "id": 58,
+    "name": "RGB Glow 3D"
+  },
+  {
+    "id": 59,
+    "name": "Gradient 3D"
+  },
+  {
+    "id": 60,
+    "name": "Iridescent 3D"
+  },
+  {
+    "id": 61,
+    "name": "Pearlescent 3D"
+  },
+  {
+    "id": 62,
+    "name": "Opalescent 3D"
+  },
+  {
+    "id": 63,
+    "name": "Transparent 3D"
+  },
+  {
+    "id": 64,
+    "name": "Translucent 3D"
+  },
+  {
+    "id": 65,
+    "name": "Ice 3D"
+  },
+  {
+    "id": 66,
+    "name": "Water 3D"
+  },
+  {
+    "id": 67,
+    "name": "Gel 3D"
+  },
+  {
+    "id": 68,
+    "name": "Jelly 3D"
+  },
+  {
+    "id": 69,
+    "name": "Bubble 3D"
+  },
+  {
+    "id": 70,
+    "name": "Inflatable 3D"
+  },
+  {
+    "id": 71,
+    "name": "Balloon 3D"
+  },
+  {
+    "id": 72,
+    "name": "Soft Body 3D"
+  },
+  {
+    "id": 73,
+    "name": "Puffy 3D"
+  },
+  {
+    "id": 74,
+    "name": "Plush 3D"
+  },
+  {
+    "id": 75,
+    "name": "Cute 3D"
+  },
+  {
+    "id": 76,
+    "name": "Chibi 3D"
+  },
+  {
+    "id": 77,
+    "name": "Mascot 3D"
+  },
+  {
+    "id": 78,
+    "name": "Toy 3D"
+  },
+  {
+    "id": 79,
+    "name": "Vinyl Toy 3D"
+  },
+  {
+    "id": 80,
+    "name": "Kawaii 3D"
+  },
+  {
+    "id": 81,
+    "name": "Emoji 3D"
+  },
+  {
+    "id": 82,
+    "name": "Playful 3D"
+  },
+  {
+    "id": 83,
+    "name": "Luxury Jewelry 3D"
+  },
+  {
+    "id": 84,
+    "name": "Diamond-Cut 3D"
+  },
+  {
+    "id": 85,
+    "name": "Gemstone 3D"
+  },
+  {
+    "id": 86,
+    "name": "Engraved 3D"
+  },
+  {
+    "id": 87,
+    "name": "Embossed 3D"
+  },
+  {
+    "id": 88,
+    "name": "Debossed 3D"
+  },
+  {
+    "id": 89,
+    "name": "Carved 3D"
+  },
+  {
+    "id": 90,
+    "name": "Beveled 3D"
+  },
+  {
+    "id": 91,
+    "name": "Extruded 3D"
+  },
+  {
+    "id": 92,
+    "name": "Wireframe 3D"
+  },
+  {
+    "id": 93,
+    "name": "Skeleton 3D"
+  },
+  {
+    "id": 94,
+    "name": "Abstract 3D"
+  },
+  {
+    "id": 95,
+    "name": "Organic 3D"
+  },
+  {
+    "id": 96,
+    "name": "Biomorphic 3D"
+  },
+  {
+    "id": 97,
+    "name": "Steampunk 3D"
+  },
+  {
+    "id": 98,
+    "name": "Industrial 3D"
+  },
+  {
+    "id": 99,
+    "name": "Brutalist 3D"
+  },
+  {
+    "id": 100,
+    "name": "Handcrafted 3D"
+  },
+  {
+    "id": 101,
+    "name": "Sculpted 3D"
+  },
+  {
+    "id": 102,
+    "name": "CGI Rendered 3D"
+  },
+  {
+    "id": 103,
+    "name": "Studio Render 3D"
+  },
+  {
+    "id": 104,
+    "name": "PBR 3D"
+  },
+  {
+    "id": 105,
+    "name": "HDRI-Lit 3D"
+  },
+  {
+    "id": 106,
+    "name": "Ambient Occlusion 3D"
+  },
+  {
+    "id": 107,
+    "name": "Cell-Shaded 3D"
+  },
+  {
+    "id": 108,
+    "name": "Toon-Shaded 3D"
+  },
+  {
+    "id": 109,
+    "name": "Anime 3D"
+  },
+  {
+    "id": 110,
+    "name": "Ghibli-Inspired 3D"
+  },
+  {
+    "id": 111,
+    "name": "Comic 3D"
+  },
+  {
+    "id": 112,
+    "name": "Pop Art 3D"
+  },
+  {
+    "id": 113,
+    "name": "Retro 3D"
+  },
+  {
+    "id": 114,
+    "name": "Vintage 3D"
+  },
+  {
+    "id": 115,
+    "name": "Y2K 3D"
+  },
+  {
+    "id": 116,
+    "name": "Synthwave 3D"
+  },
+  {
+    "id": 117,
+    "name": "Vaporwave 3D"
+  },
+  {
+    "id": 118,
+    "name": "Nature-Inspired 3D"
+  },
+  {
+    "id": 119,
+    "name": "Fruit-Inspired 3D"
+  },
+  {
+    "id": 120,
+    "name": "Luxury Glass 3D"
+  }
+]

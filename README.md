@@ -1,232 +1,117 @@
-# 3D App Icon Generator Skill for Manus AI
+# 3D App Icon Generator
 
-## Overview
+[![npm version](https://img.shields.io/npm/v/3d-app-icon-generator?logo=npm)](https://www.npmjs.com/package/3d-app-icon-generator)
+[![CI](https://github.com/uthumany/3d-app-icon-generator-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/uthumany/3d-app-icon-generator-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![120 styles](https://img.shields.io/badge/styles-120-ff7a00.svg)](#120-supported-3d-icon-styles)
 
-This repository hosts the **3D App Icon Generator Skill**, designed for Manus AI. This skill empowers Manus to create premium, stylized 3D app icons with transparent backgrounds, optimized for various application needs. It ensures visual consistency and adherence to specific aesthetic and technical requirements, making it ideal for developers and designers seeking high-quality icon assets. This skill now supports a comprehensive list of 120 distinct 3D icon styles, allowing for highly customized visual outputs.
+**Cross-platform 3D app icon generator CLI and Manus AI skill for transparent PNG icon workflows.** Build consistent prompts, select from 120 3D styles, validate PNG deliverables, and install the skill into agent workspaces from npm, Yarn, pnpm, Bun, Deno, cnpm, Rush, Lerna, Volta, or npx.
 
-## Features
+![Example 3D app icon](docs/assets/file-manager.png)
 
-- **High-Quality 3D Rendering:** Generates icons with subtle depth, clean edges, and soft highlights for a modern 3D aesthetic.
-- **Consistent Styling:** Adheres to a specified color palette (e.g., Ubuntu-inspired flat shading with orange, charcoal, slate, white accents) to maintain visual harmony across multiple icons.
-- **Transparent Backgrounds:** Outputs icons in PNG format with transparent backgrounds, facilitating seamless integration into diverse UI designs.
-- **File Size Optimization:** Icons are optimized to be within a manageable file size range (typically 100 KB - 300 KB) for efficient loading and storage.
-- **Extensive Style Library:** Access to 120 unique 3D styles, from Flat 3D to Luxury Glass 3D, enabling diverse aesthetic choices.
+## What it does
 
-## Installation
+This package is the interoperability layer for 3D app icon creation. It does not lock users into one image model: the CLI produces provider-neutral prompts that can be sent to the image-generation capability available in Manus, an AI agent, an IDE extension, or a web platform. The bundled Manus skill adds the execution guidance for transparent-background PNG generation, reference consistency, and 100–300 KB output checks.
 
-To install and use this skill with your Manus AI instance, follow these steps:
+- 120 named 3D styles with case-insensitive lookup.
+- Deterministic prompts for app subjects, palettes, materials, composition, and output constraints.
+- JSON output for scripts, agents, CI jobs, and IDE tasks.
+- PNG signature and 100–300 KB target validation.
+- Portable Node.js CLI with no runtime dependencies.
+- Bundled `SKILL.md` installer for Manus-compatible skill directories.
+- MIT licensed, open source, and suitable for local or CI use.
 
-1. **Clone the Repository:**
-   ```bash
-   gh repo clone uthumany/3d-app-icon-generator-skill
-   ```
+## Install
 
-2. **Integrate with Manus AI:**
-   Copy the `3d-app-icon-generator` directory into your Manus AI's `skills` directory:
-   ```bash
-   cp -r 3d-app-icon-generator /home/ubuntu/skills/
-   ```
-
-   Alternatively, you can provide the `SKILL.md` file directly to your Manus AI instance, which will then guide you through the installation process.
-
-## Usage Examples
-
-Once the skill is installed, you can instruct Manus AI to generate icons using natural language prompts. The skill leverages the `generate_image` tool internally.
-
-### Example 1: Generating a File Manager Icon with a specific style
-
-```
-A Flat 3D app icon for File Manager, a stylized folder with subtle depth and clean edges, Ubuntu-inspired flat shading with soft highlights, consistent palette of orange, charcoal, slate, white accents, transparent background PNG, centered composition, high contrast, 1:1, optimized for 100 KB to 300 KB.
+```bash
+npm install -g 3d-app-icon-generator
+# or run without installing
+npx 3d-app-icon-generator styles
 ```
 
-### Example 2: Generating a Terminal Icon with a Reference and a different style
+Equivalent package-manager commands:
 
-To maintain consistency, you can generate a reference icon first and then use it for subsequent generations:
+```bash
+yarn global add 3d-app-icon-generator
+pnpm add --global 3d-app-icon-generator
+bun add --global 3d-app-icon-generator
+cnpm install --global 3d-app-icon-generator
+volta install 3d-app-icon-generator
+```
 
-1. **Generate Reference Icon (e.g., File Manager with Flat 3D style):**
-   ```
-   Generate a Flat 3D app icon for File Manager, a stylized folder with subtle depth and clean edges, Ubuntu-inspired flat shading with soft highlights, consistent palette of orange, charcoal, slate, white accents, centered composition, high contrast, 3D render style with soft lighting, transparent background PNG.
-   ```
-   *(Manus will save this as `/home/ubuntu/file_manager_icon.png` or similar)*
+Deno can invoke the npm package directly:
 
-2. **Generate Terminal Icon using Reference with Isometric 3D style:**
-   ```
-   Generate an Isometric 3D app icon for Terminal, a sleek command window with a cursor prompt and minimal shell glyph, Ubuntu-inspired flat shading with soft highlights, consistent palette of orange, charcoal, slate, white accents, centered composition, high contrast, 3D render style with soft lighting, transparent background PNG, using the style from `/home/ubuntu/file_manager_icon.png` as a reference.
-   ```
+```bash
+deno run --allow-read npm:3d-app-icon-generator styles
+```
 
-## Available 3D Icon Styles
+Rush and Lerna work through their normal workspace package installation flows:
 
-Choose one of the following styles to incorporate into your prompt:
+```bash
+rush add --package 3d-app-icon-generator --global
+lerna add 3d-app-icon-generator --scope your-package
+```
 
-1. Flat 3D
-2. Isometric 3D
-3. Perspective 3D
-4. Realistic 3D
-5. Semi-Realistic 3D
-6. Photorealistic 3D
-7. Cartoon 3D
-8. Claymorphism
-9. Neumorphism 3D
-10. Glassmorphism 3D
-11. Liquid Glass 3D
-12. Crystal Glass 3D
-13. Frosted Glass 3D
-14. Glossy 3D
-15. Matte 3D
-16. Metallic 3D
-17. Chrome 3D
-18. Gold-Plated 3D
-19. Silver-Plated 3D
-20. Copper 3D
-21. Platinum 3D
-22. Titanium 3D
-23. Aluminum 3D
-24. Wooden 3D
-25. Marble 3D
-26. Stone 3D
-27. Ceramic 3D
-28. Porcelain 3D
-29. Leather 3D
-30. Fabric 3D
-31. Felt 3D
-32. Rubber 3D
-33. Plastic 3D
-34. Acrylic 3D
-35. Resin 3D
-36. Paper Craft 3D
-37. Origami 3D
-38. Low-Poly 3D
-39. High-Poly 3D
-40. Polygonal 3D
-41. Voxel 3D
-42. Pixel 3D
-43. Cubic 3D
-44. Blocky 3D
-45. Geometric 3D
-46. Minimalist 3D
-47. Premium 3D
-48. Luxury 3D
-49. Elegant 3D
-50. Modern 3D
-51. Futuristic 3D
-52. Cyberpunk 3D
-53. Sci-Fi 3D
-54. Holographic 3D
-55. Hologram 3D
-56. Neon Glow 3D
-57. LED Glow 3D
-58. RGB Glow 3D
-59. Gradient 3D
-60. Iridescent 3D
-61. Pearlescent 3D
-62. Opalescent 3D
-63. Transparent 3D
-64. Translucent 3D
-65. Ice 3D
-66. Water 3D
-67. Gel 3D
-68. Jelly 3D
-69. Bubble 3D
-70. Inflatable 3D
-71. Balloon 3D
-72. Soft Body 3D
-73. Puffy 3D
-74. Plush 3D
-75. Cute 3D
-76. Chibi 3D
-77. Mascot 3D
-78. Toy 3D
-79. Vinyl Toy 3D
-80. Kawaii 3D
-81. Emoji 3D
-82. Playful 3D
-83. Luxury Jewelry 3D
-84. Diamond-Cut 3D
-85. Gemstone 3D
-86. Engraved 3D
-87. Embossed 3D
-88. Debossed 3D
-89. Carved 3D
-90. Beveled 3D
-91. Extruded 3D
-92. Wireframe 3D
-93. Skeleton 3D
-94. Abstract 3D
-95. Organic 3D
-96. Biomorphic 3D
-97. Steampunk 3D
-98. Industrial 3D
-99. Brutalist 3D
-100. Handcrafted 3D
-101. Sculpted 3D
-102. CGI Rendered 3D
-103. Studio Render 3D
-104. PBR 3D
-105. HDRI-Lit 3D
-106. Ambient Occlusion 3D
-107. Cell-Shaded 3D
-108. Toon-Shaded 3D
-109. Anime 3D
-110. Ghibli-Inspired 3D
-111. Comic 3D
-112. Pop Art 3D
-113. Retro 3D
-114. Vintage 3D
-115. Y2K 3D
-116. Synthwave 3D
-117. Vaporwave 3D
-118. Nature-Inspired 3D
-119. Fruit-Inspired 3D
-120. Luxury Glass 3D
+## CLI usage
 
-## Contribution Guide
+```bash
+3d-app-icon styles
+3d-app-icon prompt --subject "File Manager" --style "Claymorphism"
+3d-app-icon prompt --subject "Terminal" --style "Glassmorphism 3D" --palette "Ubuntu orange, charcoal, slate" --details "a command prompt glyph and rounded beveled shell"
+3d-app-icon validate ./file-manager.png
+3d-app-icon install-skill ./skills/3d-app-icon-generator
+```
 
-We welcome contributions to improve this skill! Please follow these steps:
+Use `--json` for machine-readable output:
 
-1. Fork the repository.
-2. Create a new branch for your features or bug fixes.
-3. Make your changes and ensure they adhere to the existing code style.
-4. Write clear commit messages.
-5. Submit a pull request.
+```bash
+3d-app-icon prompt --subject "Calendar" --style "Luxury Glass 3D" --json
+3d-app-icon styles --json > styles.json
+```
+
+The CLI creates prompts; the host agent or image provider renders the image. Ask the provider for true alpha transparency, square PNG output, no text or watermark, and the required file-size target. Use `validate` after generation.
+
+## API
+
+```js
+const { getStyles, resolveStyle, buildPrompt, validatePng, installSkill } = require('3d-app-icon-generator/package/lib');
+
+const prompt = buildPrompt({
+  subject: 'Settings',
+  style: 'Neumorphism 3D',
+  palette: 'deep purple, silver, and soft white',
+  details: 'a centered gear with subtle inner shadows'
+});
+```
+
+`getStyles()` returns all 120 `{ id, name }` records. `resolveStyle(value)` returns the closest matching style or `null`. `validatePng(path, { minKB, maxKB })` returns PNG, byte, and target-range metadata. `installSkill(directory)` copies the bundled `SKILL.md` into the supplied directory.
+
+## Manus AI skill
+
+Copy or install `3d-app-icon-generator/SKILL.md` into the Manus skills directory. The skill instructs Manus how to select styles, write image prompts, preserve visual consistency with references, request true alpha transparency, and verify PNG output. The npm CLI and the Manus skill are complementary: one is a portable command-line interface, the other is agent execution guidance.
+
+## Agent, CLI, IDE, and web compatibility
+
+The package is designed for tools that can run npm/npx commands, read JSON, or load Markdown skills. This includes Google Antigravity, Manus, Hermes Agent, OpenManus, Open-Agent, agenticSeek, Open Human, OWL, OpenHands, Lemon AI, GWL, Oclai, AiPy, Pi.dev, Codex, Gemini CLI, OpenCLI, OpenClaw, OpenCode, QWEN Code, Aider, Warp, Claude Code, Crush, Amp, Goose, Droid, Codex CLI, VS Code, Cline, OpenHands, OpenCode IDE, QWEN Code Studio, Codex IDE, Gemini Code Assist, DeepSeek IDE, Warp IDE, Amp IDE, Crush IDE, Goose IDE, Droid Studio, lovable.dev, DeepSeek GUI, Pi.dev, OpenManus Web, Open-Agent Web, agenticSeek Web, Lemon AI Web, Oclai Web, Open Human Web, OWL Web, OpenHands Web, browser-use, GWL Web, Manus Web, and Google Antigravity Web. Native plugin support varies by product; the universal integration surface is the CLI, JSON mode, and `SKILL.md`.
+
+## 120 supported 3D icon styles
+
+Flat 3D, Isometric 3D, Perspective 3D, Realistic 3D, Semi-Realistic 3D, Photorealistic 3D, Cartoon 3D, Claymorphism, Neumorphism 3D, Glassmorphism 3D, Liquid Glass 3D, Crystal Glass 3D, Frosted Glass 3D, Glossy 3D, Matte 3D, Metallic 3D, Chrome 3D, Gold-Plated 3D, Silver-Plated 3D, Copper 3D, Platinum 3D, Titanium 3D, Aluminum 3D, Wooden 3D, Marble 3D, Stone 3D, Ceramic 3D, Porcelain 3D, Leather 3D, Fabric 3D, Felt 3D, Rubber 3D, Plastic 3D, Acrylic 3D, Resin 3D, Paper Craft 3D, Origami 3D, Low-Poly 3D, High-Poly 3D, Polygonal 3D, Voxel 3D, Pixel 3D, Cubic 3D, Blocky 3D, Geometric 3D, Minimalist 3D, Premium 3D, Luxury 3D, Elegant 3D, Modern 3D, Futuristic 3D, Cyberpunk 3D, Sci-Fi 3D, Holographic 3D, Hologram 3D, Neon Glow 3D, LED Glow 3D, RGB Glow 3D, Gradient 3D, Iridescent 3D, Pearlescent 3D, Opalescent 3D, Transparent 3D, Translucent 3D, Ice 3D, Water 3D, Gel 3D, Jelly 3D, Bubble 3D, Inflatable 3D, Balloon 3D, Soft Body 3D, Puffy 3D, Plush 3D, Cute 3D, Chibi 3D, Mascot 3D, Toy 3D, Vinyl Toy 3D, Kawaii 3D, Emoji 3D, Playful 3D, Luxury Jewelry 3D, Diamond-Cut 3D, Gemstone 3D, Engraved 3D, Embossed 3D, Debossed 3D, Carved 3D, Beveled 3D, Extruded 3D, Wireframe 3D, Skeleton 3D, Abstract 3D, Organic 3D, Biomorphic 3D, Steampunk 3D, Industrial 3D, Brutalist 3D, Handcrafted 3D, Sculpted 3D, CGI Rendered 3D, Studio Render 3D, PBR 3D, HDRI-Lit 3D, Ambient Occlusion 3D, Cell-Shaded 3D, Toon-Shaded 3D, Anime 3D, Ghibli-Inspired 3D, Comic 3D, Pop Art 3D, Retro 3D, Vintage 3D, Y2K 3D, Synthwave 3D, Vaporwave 3D, Nature-Inspired 3D, Fruit-Inspired 3D, Luxury Glass 3D.
+
+## Development
+
+```bash
+npm test
+npm run lint
+npm run pack:check
+```
+
+## Contributing and community growth
+
+Contributions are welcome. Open an issue before large changes, add tests for CLI behavior, keep the style registry synchronized with `SKILL.md`, and describe provider-specific assumptions in documentation. Community growth should be earned through useful examples, transparent release notes, responsive issue triage, and shareable icon showcases—not automated stars, spam, or misleading claims.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the templates in `.github/`.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Changelog
-
-### v1.1.0 (2026-07-14)
-- Added support for 120 distinct 3D icon styles.
-- Updated `SKILL.md` and `README.md` to reflect new style options.
-
-### v1.0.0 (2026-07-07)
-- Initial release of the 3D App Icon Generator Skill.
-- Supports generation of 3D app icons with transparent backgrounds.
-- Implements consistent styling and file size optimization.
-
-## Keywords
-
-`Manus AI`, `Skill`, `3D Icons`, `App Icons`, `Icon Generator`, `PNG`, `Transparent Background`, `Ubuntu Style`, `AI Art`, `Image Generation`, `3D Styles`, `Customizable Icons`
-
-## Folder Structure
-
-```
-3d-app-icon-generator-skill/
-├── 3d-app-icon-generator/  # The actual Manus AI skill directory
-│   └── SKILL.md            # Skill definition and instructions
-├── .github/                # GitHub specific configurations (e.g., issue templates, PR templates)
-│   ├── ISSUE_TEMPLATE.md
-│   └── PULL_REQUEST_TEMPLATE.md
-├── LICENSE                 # Project license file
-└── README.md               # Project overview and documentation
-```
-
-## API/Docs Reference
-
-This skill primarily interfaces with the `generate_image` tool within the Manus AI environment. For detailed API documentation on `generate_image`, please refer to the Manus AI internal tool documentation.
-
-## SEO-Friendly Title and Summary
-
-**Title:** Manus AI Skill: 3D App Icon Generator - Create Stunning Transparent PNG Icons with 120+ Styles
-
-**Summary:** A powerful Manus AI skill to effortlessly generate premium 3D app icons with transparent backgrounds, consistent styling, optimized file sizes, and a vast library of 120+ customizable 3D styles. Perfect for developers and designers.
+MIT © Uthuman. See [LICENSE](LICENSE).

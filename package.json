@@ -1,0 +1,42 @@
+{
+  "name": "3d-app-icon-generator",
+  "version": "2.0.0",
+  "description": "Cross-platform CLI and Manus skill for creating transparent 3D app icon prompts across 120 styles.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "package/lib/index.js",
+  "bin": {
+    "3d-app-icon": "package/bin/3d-app-icon-generator.js"
+  },
+  "files": [
+    "package/bin",
+    "package/lib",
+    "package/data",
+    "3d-app-icon-generator",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check package/bin/3d-app-icon-generator.js && node --check package/lib/index.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "3d", "app-icon", "icon-generator", "ai", "png", "transparent", "manus", "cli", "agent-tools", "prompt-generator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uthumany/3d-app-icon-generator-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/uthumany/3d-app-icon-generator-skill/issues"
+  },
+  "homepage": "https://github.com/uthumany/3d-app-icon-generator-skill#readme",
+  "author": "Uthuman",
+  "publishConfig": {
+    "access": "public"
+  }
+}

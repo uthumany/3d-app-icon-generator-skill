@@ -1,0 +1,21 @@
+name: Pull request
+description: Propose a tested improvement.
+title: "[Change]: "
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification
+      options:
+        - label: I ran npm test and npm run lint.
+          required: true
+        - label: I updated documentation for user-facing changes.
+          required: true
+        - label: I did not include secrets or generated credentials.
+          required: true
