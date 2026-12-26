@@ -16,7 +16,7 @@ This package is the interoperability layer for 3D app icon creation. It does not
 - 120 named 3D styles with case-insensitive lookup.
 - Deterministic prompts for app subjects, palettes, materials, composition, and output constraints.
 - JSON output for scripts, agents, CI jobs, and IDE tasks.
-- PNG signature and 100–300 KB target validation.
+- PNG signature, pixel dimensions and squareness, alpha-channel, and 100–300 KB target validation.
 - Portable Node.js CLI with no runtime dependencies.
 - Bundled `SKILL.md` installer for Manus-compatible skill directories.
 - MIT licensed, open source, and suitable for local or CI use.
@@ -69,7 +69,7 @@ Use `--json` for machine-readable output:
 3d-app-icon styles --json > styles.json
 ```
 
-The CLI creates prompts; the host agent or image provider renders the image. Ask the provider for true alpha transparency, square PNG output, no text or watermark, and the required file-size target. Use `validate` after generation.
+The CLI creates prompts; the host agent or image provider renders the image. Ask the provider for true alpha transparency, square PNG output, no text or watermark, and the required file-size target. Use `validate` after generation: it checks the PNG signature, square dimensions, alpha channel, and size range, exiting `0` on pass, `2` when any check fails, and `1` on errors.
 
 ## API
 
@@ -84,7 +84,7 @@ const prompt = buildPrompt({
 });
 ```
 
-`getStyles()` returns all 120 `{ id, name }` records. `resolveStyle(value)` returns the closest matching style or `null`. `validatePng(path, { minKB, maxKB })` returns PNG, byte, and target-range metadata. `installSkill(directory)` copies the bundled `SKILL.md` into the supplied directory.
+`getStyles()` returns all 120 `{ id, name }` records. `resolveStyle(value)` returns the closest matching style or `null`. `validatePng(path, { minKB, maxKB })` returns PNG signature, pixel dimensions, squareness, color type and alpha, byte and target-range metadata, a `problems` list, and an overall `valid` flag. `installSkill(directory)` copies the bundled `SKILL.md` into the supplied directory.
 
 ## Manus AI skill
 

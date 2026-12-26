@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `validate` now checks pixel dimensions, squareness, and the alpha channel in addition to the PNG signature and file-size range, returning a `problems` list and overall `valid` flag.
+- Unknown CLI commands now fail with exit code 1 instead of printing help and succeeding; `help`, `--help`, and `-h` print usage.
+- Missing flag values fall back to defaults instead of consuming the next flag, and passing a directory to `validate` reports a clear error.
+- Expanded the Manus skill with a style-selection guide, a worked end-to-end example, a validation troubleshooting table, icon-set workflow guidance, and transparency/negative-constraint rules.
+
 ## 2.0.0 — 2026-12-11
 
 - Added a dependency-free cross-platform Node.js CLI.

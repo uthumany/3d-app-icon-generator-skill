@@ -40,13 +40,70 @@ To generate icons, use the `generate_image` tool with the following consideratio
 - **Path:** Specify the absolute path and filename for the output PNG file (e.g., `/home/ubuntu/my_app_icon.png`).
 - **Transparent Background:** Request a true transparent/alpha background from the image tool. Do not use a chroma-key color unless the provider has no alpha support; chroma-key removal can create halos.
 - **References:** For consistency across multiple icons, generate a reference icon first and then use its path in the `references` parameter for subsequent icon generations.
-- **Quality check:** Confirm the output is PNG, square, RGBA, and between 100 KB and 300 KB when that target is required. The CLI can check the PNG signature and file-size range with `3d-app-icon validate <file.png>`.
+- **Quality check:** Confirm the output is PNG, square, RGBA, and between 100 KB and 300 KB when that target is required. The CLI checks the PNG signature, pixel dimensions and squareness, alpha channel, and file-size range with `3d-app-icon validate <file.png>`; it exits `0` on pass, `2` when any check fails, and `1` when the file is missing or not a readable file.
 
 ### Example Prompt Structure:
 
 ```
 A [Chosen 3D Style] app icon for [App Name], a [description of icon subject] with [stylistic details], [shading style] with soft highlights, consistent palette of orange, charcoal, slate, white accents, centered composition, high contrast, 3D render style with soft lighting.
 ```
+
+### Choosing a Style
+
+Start from the app category, then pair one primary style with at most one finish modifier instead of picking at random.
+
+| App category | Recommended styles | Finish to pair |
+| --- | --- | --- |
+| Productivity, utilities, calendar | Flat 3D, Minimalist 3D, Claymorphism, Neumorphism 3D | Soft Body 3D, Glassmorphism 3D |
+| Finance, crypto, enterprise | Metallic 3D, Luxury 3D, Luxury Glass 3D | Chrome 3D, Gold-Plated 3D |
+| Social, messaging, lifestyle | Cute 3D, Puffy 3D, Kawaii 3D, Vinyl Toy 3D | Glossy 3D, Jelly 3D |
+| Games, media, entertainment | Cartoon 3D, Anime 3D, Emoji 3D, Cyberpunk 3D, Neon Glow 3D | Holographic 3D, Cell-Shaded 3D |
+| Health, nature, wellness | Organic 3D, Nature-Inspired 3D, Ceramic 3D, Paper Craft 3D | Frosted Glass 3D, Matte 3D |
+| Developer tools, terminal, AI | Sci-Fi 3D, Futuristic 3D, Low-Poly 3D, PBR 3D | Server-room palette (charcoal, slate, accent light) |
+
+- Pass exact style names. The CLI resolves a style case-insensitively and then falls back to a substring match, so a partial name such as `"Glass 3D"` resolves to `Luxury Glass 3D` rather than the style you may have meant.
+- Combining a base style with a finish keeps a clear focal look, for example `Claymorphism` with a `Glassmorphism 3D` highlight.
+
+### Worked Example (End to End)
+
+1. Build the prompt with the CLI:
+   `npx 3d-app-icon-generator prompt --subject "File Manager" --style "Claymorphism" --palette "Ubuntu orange, charcoal, slate" --details "a folder glyph with a soft beveled edge"`
+2. The CLI prints the resolved style and the prompt, e.g.
+   `Create a centered Claymorphism app icon for File Manager. Ubuntu orange, charcoal, slate. Use clean 3D form, readable silhouette, controlled highlights, soft studio lighting, subtle contact shadow, and polished production-quality materials. Include a folder glyph with a soft beveled edge. Transparent background with true alpha, no text, no watermark, no border, square 1024x1024 PNG composition. Preserve the subject's identity while applying the selected style.`
+3. Send that prompt to the image provider and save the output as `ic_file-manager_claymorphism.png`.
+4. Validate the file: `npx 3d-app-icon-generator validate ic_file-manager_claymorphism.png --json`.
+
+`validate` reads the PNG header and reports `isPng`, `width`, `height`, `square`, `colorTypeName`, `hasAlpha`, `kilobytes`, `withinTarget`, a `problems` list, and an overall `valid` flag.
+
+| Problem reported | Fix to request from the provider |
+| --- | --- |
+| `File is ... below the 100 KB minimum` | Ask for more surface detail or texture, or render at 1024x1024 instead of a smaller size. |
+| `File is ... above the 300 KB maximum` | Ask for flatter shading or fewer textures, or re-render at a smaller resolution. |
+| `Image is WxH; app icons must be square` | Regenerate with a 1:1 aspect ratio and equal width and height. |
+| `No alpha channel (color type RGB)` | Re-request true alpha transparency; the provider flattened the background. |
+| `File is not a PNG` | Convert the output to PNG before delivering, then validate again. |
+| Visible checkerboard, halos, or a grid around the icon | Regenerate with true alpha; never accept rasterized fake transparency. |
+
+### Building a Consistent Icon Set
+
+1. Generate the anchor icon first (the simplest, most representative subject) and validate it.
+2. Lock the style, palette, lighting, and camera wording into one shared preamble, then swap only the subject and glyph details for each remaining icon.
+3. Pass the anchor icon's path as the `references` parameter of every later `generate_image` call so the whole set shares one material and lighting setup.
+4. Use a deterministic filename: `ic_<subject>_<style>.png`, with a lowercase hyphenated subject.
+5. Keep the glyph inside roughly the central 80% of the canvas so platform masks (iOS squircle, Android adaptive icons, macOS rounded rectangles) never clip it. Do not bake in corner rounding or a background plate; the platform applies those.
+6. Ship the 1024x1024 master and downscale it for platform sizes (512, 256, 128, 64, 32) with a high-quality resampler; do not regenerate each size from the prompt.
+
+### Transparency and Negative Constraints
+
+Always request a true transparent background with an alpha channel. Append this block to any image prompt:
+
+```
+Transparent background with true alpha channel only: no checkerboard or grid, no matte or gradient backdrop, no baked-in corner rounding or border, no text or letters, no watermark, no signature, no logo overlay, no frame, no drop shadow spilling outside the canvas.
+```
+
+- Reject outputs showing a rendered checkerboard or flat colored backdrop; that is fake transparency, not alpha.
+- If a provider has no alpha support, render on a flat background chroma-keyed to a color that does not appear in the icon, remove that color afterward, and inspect the edges for halos before validating.
+- Keep highlights and shadows inside the silhouette so nothing spills beyond the canvas bounds.
 
 ## Available 3D Icon Styles
 
